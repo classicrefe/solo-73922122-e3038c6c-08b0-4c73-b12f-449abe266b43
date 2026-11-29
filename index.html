@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>拓片阈值试样台</title>
+  </head>
+  <body>
+    <header class="topbar">
+      <h1>拓片阈值试样台</h1>
+      <div class="toolbar">
+        <label class="btn primary">
+          打开灰度 PNG
+          <input id="file-input" type="file" accept="image/png,.png" hidden />
+        </label>
+        <button id="sample-btn" class="btn" type="button">载入示例图</button>
+        <span id="image-meta" class="meta">未载入图片</span>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="canvas-pane">
+        <div class="mode-bar">
+          <label><input type="radio" name="mode" value="view" checked /> 查看</label>
+          <label><input type="radio" name="mode" value="pair" /> 标注点对</label>
+          <label class="kind-option">
+            要求
+            <select id="pair-kind">
+              <option value="connected">两点应连通</option>
+              <option value="separated">两点应分开</option>
+            </select>
+          </label>
+          <label><input type="radio" name="mode" value="stain" /> 框纸污（按白底处理）</label>
+        </div>
+        <div class="canvas-wrap" id="canvas-wrap">
+          <canvas id="main-canvas"></canvas>
+          <div id="canvas-placeholder" class="placeholder">
+            请打开一张边长不超过 256 像素的 8 位灰度 PNG，<br />或将 PNG 拖放到此处
+          </div>
+        </div>
+        <div id="status-bar" class="status-bar">就绪</div>
+      </section>
+
+      <aside class="side-pane">
+        <div class="panel">
+          <h2>阈值</h2>
+          <div class="threshold-row">
+            <input id="threshold-slider" type="range" min="0" max="255" value="128" disabled />
+            <input id="threshold-number" type="number" min="0" max="255" value="128" disabled />
+          </div>
+          <div class="threshold-nav">
+            <button id="prev-valid" class="btn small" type="button" disabled>上一个可用阈值</button>
+            <button id="next-valid" class="btn small" type="button" disabled>下一个可用阈值</button>
+          </div>
+          <div id="valid-summary" class="valid-summary">请先载入图片</div>
+          <div id="valid-ranges" class="valid-ranges"></div>
+        </div>
+
+        <div class="panel">
+          <h2>点对标注 <span id="pair-count" class="count"></span></h2>
+          <ul id="pair-list" class="anno-list"></ul>
+          <div id="pair-hint" class="hint">在“标注点对”模式下，依次点击两个像素建立点对。</div>
+        </div>
+
+        <div class="panel">
+          <h2>纸污框 <span id="stain-count" class="count"></span></h2>
+          <ul id="stain-list" class="anno-list"></ul>
+          <div id="stain-hint" class="hint">在“框纸污”模式下，按住鼠标拖出矩形，框内像素一律按白底处理。</div>
+        </div>
+      </aside>
+    </main>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
